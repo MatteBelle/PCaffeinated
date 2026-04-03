@@ -1,0 +1,30 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Publish
+        run: >
+          dotnet publish PCaffeinated-1.0.0/pcaffeinated.csproj
+          -c Release -r win-x64 --self-contained true
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: PCaffeinated-1.0.0/bin/Release/net8.0-windows/win-x64/publish/pcaffeinated.exe
+          generate_release_notes: true
