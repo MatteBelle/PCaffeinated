@@ -1,0 +1,17 @@
+# Upstream reference project (not part of this repo)
+caffeine-1.0.1/
+
+# Build output
+bin/
+obj/
+TestResults/
+
+# User-specific VS/Rider files
+*.user
+.vs/
+.idea/
+*.suo
+
+# OS
+Thumbs.db
+.DS_Store
